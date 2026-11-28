@@ -1,0 +1,30 @@
+# Refreshes market data every weekday after NSE close and commits the updated DB.
+# Streamlit Cloud redeploys automatically on each commit.
+name: Daily ETL
+
+on:
+  schedule:
+    - cron: "30 11 * * 1-5"   # 11:30 UTC = 17:00 IST, Mon-Fri
+  workflow_dispatch:           # allows a manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m etl.fetch_data
+      - name: Commit updated database
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/market.duckdb
+          git diff --cached --quiet || git commit -m "data: daily refresh $(date -u +%F)"
+          git push
