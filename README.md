@@ -2,7 +2,7 @@
 
 **Nifty 50 analytics and anomaly-detection dashboard**: an automated pipeline that tracks India's top 50 stocks, measures sector trends and risk, and flags unusual price and volume moves.
 
-🔗 **Live dashboard:** `<add your Streamlit link>`
+🔗 **Live dashboard:** https://nse-market-pulse.streamlit.app/
 
 ![dashboard](docs/dashboard.png)
 
